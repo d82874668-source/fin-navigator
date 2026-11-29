@@ -713,6 +713,7 @@ function createHandler({ tpl: tpl2, adminHtml: adminHtml2, defaults }) {
       if (!r.value) return new Response("Not found", { status: 404 });
       return new Response(r.value, { headers: { "Content-Type": r.metadata?.type || "image/jpeg", "Cache-Control": "public, max-age=31536000, immutable" } });
     }
+    if (path.startsWith("/api/admin")) return json({ error: "Not found" }, 404);
     if (path === "/api/admin/login" && method === "POST") {
       if (!secret) return json({ error: "\u041D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u043D\u0435 \u0437\u0430\u0434\u0430\u043D \u043F\u0430\u0440\u043E\u043B\u044C ADMIN_PASSWORD." }, 503);
       if (!csrfOk()) return json({ error: "\u0417\u0430\u043F\u0440\u043E\u0441 \u043E\u0442\u043A\u043B\u043E\u043D\u0451\u043D." }, 403);
