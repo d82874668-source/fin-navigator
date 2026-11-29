@@ -92,3 +92,14 @@ The isolated preview now detects failed offer-image requests and replaces the br
 ## Production restoration update — MFO logos — 29 November 2026
 
 Four official MFO logo references were restored in the active OFFERS KV records: Простой вопрос (ID 48), Бережный (ID 51), MoneyDay (ID 52), and MegaZaim (ID 54). Only each offer's `image` field was changed. A pre-update snapshot of all 60 offers is stored at `offers_backup_before_mfo_logo_restore_20261129`. Production homepage extraction after the write confirmed the four image URLs are present and the catalogue remains at 60 offers / 20 categories. The logo assets were sourced from the corresponding official websites. Browser-level visual rendering has not yet been verified. Granat Finance (ID 50) and Сравни (ID 53) remain on their existing local fallback references pending an exact official logo asset.
+
+
+## Production restoration update — additional brand marks — 29 November 2026
+
+Three more broken local image references were replaced in the active OFFERS KV records:
+
+- Granat Finance (offer ID 50) now uses the official site favicon: https://www.granatfinance.ru/local/templates/landing/favicon.png
+- Sravni (offer ID 53) now uses the official Sravni logo-sign asset: https://s91588.cdn.ngenix.net/shared/static/images/design-system/sravni-logo-sign.png
+- Renaissance Bank debit offer (offer ID 56) now uses the official bank logo: https://rencredit.ru/local/templates/.default/assets/images/logo.svg. This is a brand fallback, not card-specific artwork.
+
+Only the `image` fields were changed. A full 60-offer backup was saved in KV as `offers_backup_before_logo_batch_20261129`. Production homepage extraction confirmed the three URLs are present and the site still reports 60 offers / 20 categories. Visual browser rendering has not yet been verified.
