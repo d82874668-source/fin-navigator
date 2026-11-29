@@ -48,6 +48,7 @@ Cloudflare Browser Rendering was used for real Chromium screenshots of the isola
 | 390 × 844 | Mobile top fold | Header controls fit on one row; hero, search and stats fit; calculator begins below the hero. |
 | 360 × 800 | Compact phone top fold | Header and hero fit; calculator title wraps cleanly; no horizontal overflow visible. |
 | 768 × 1024 | Tablet portrait top fold | Desktop-style header and two-column calculator render; hero and search fit the available width. |
+| 430 × 932 | Large-phone top fold | Header, hero and search fit; calculator fields remain readable in a two-column row; cookie panel overlays the lower part of the viewport. |
 | 390 × 844 | Catalog section | Category tabs scroll horizontally; sort control fits; first offer card, disclosure and action buttons fit the viewport. |
 
 The cookie-consent panel intentionally overlays the bottom of the initial viewport until the visitor makes a choice. The catalog screenshot hid that panel only for inspection.
