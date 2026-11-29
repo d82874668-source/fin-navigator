@@ -22,3 +22,7 @@ Files:
 - Includes a clear disclaimer that the calculation is illustrative and actual lender terms may differ.
 - Added a sticky-header-aware anchor route and compact mobile layout.
 - The calculator is part of the v45 recovery snapshot only. It has **not** been published to production and must not be copied into v36 until the exact production source and Static Assets manifest are recovered and tested.
+
+- Added a catalogue comparison shortlist: visitors can select up to three offers, keep the selection in local storage, compare the published descriptions side by side, remove individual items, or clear the list.
+- Comparison is deliberately limited to information already present in each offer record; it does not invent rates, fees, limits, or approval odds. The comparison view reminds visitors to verify full terms with the provider.
+- The comparison feature is also draft-only and has **not** been deployed.
