@@ -791,32 +791,6 @@ if(path==="/api/admin/ai/apply"&&method==="POST"){let b={};try{b=await request.j
 
     if (method === "GET" && path === "/site.css") return new Response(FIN_SITE_CSS, { headers: { "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
     if (method === "GET" && path === "/site.js") return new Response(FIN_SITE_JS, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
-    if (method === "GET" && path === "/__check-images") {
-      const urls = [
-        "https://agents.pampadu.ru/api/file/ViewFile?type=1&name=9e787fae-552b-4fb9-9401-2361cc3fda01.png",
-        "https://cdn.tbank.ru/static/pages/files/786a6ab4-35da-42dc-b46e-38b22c52b5b8.png",
-        "https://www.vtb.ru/media-files/vtb.ru/sitepages/personal/karty/debetovye/karty_w_debet_wb_1x.webp",
-        "https://www.vtb.ru/media-files/vtb.ru/sitepages/personal/karty/zarplatnye/zarplatnyj-proekt/karty_b_zarplatnyj_proekt_desk_1x.webp",
-        "https://www.vtb.ru/media-files/vtb.ru/sitepages/personal/pensioneram/pensioneram_b_pens_schet_desk_1x.webp",
-        "https://www.vtb.ru/media-files/vtb.ru/sitepages/privilegia/privilegia_b_vtbcard_desk_1x.webp",
-        "https://avatars.mds.yandex.net/get-lpc/16904900/0eb3eaa2-4ee2-40c4-9845-3199bcbe5cec/orig",
-        "https://www.crediteurope.ru/upload/iblock/e90/0j4xldg50yu410p526jkn391lf4wikeg/image1_xl.webp",
-        "https://rencredit.ru/upload/iblock/ab5/2vg2k0wmewkqmba5w8ksh5z307i4abq4.webp",
-        "https://www.otpbank.ru/media/uploads/ab_test_4eaf7e2633.webp",
-        "https://static.cdn.ubrr.ru/media/private_clients/cards/archangel-michael/card.png",
-        "https://www.vtb.ru/media-files/vtb.ru/sitepages/personal/vklady-i-scheta/vtb-schet/glavnaya_hero_nakopitelny_desk_1x.webp",
-        "https://alfabank.servicecdn.ru/site-presets/19/16/2431/D_PromoCard_BG_1_12122025.png"
-      ];
-      const results = await Promise.all(urls.map(async (imageUrl) => {
-        try {
-          const response = await globalThis.fetch(imageUrl, { method: "GET", headers: { "Range": "bytes=0-0" }, redirect: "follow" });
-          const result = { url: imageUrl, status: response.status, type: response.headers.get("content-type"), length: response.headers.get("content-length"), range: response.headers.get("content-range") }; if (response.body) await response.body.cancel(); return result;
-        } catch (error) {
-          return { url: imageUrl, error: String(error).slice(0, 180) };
-        }
-      }));
-      return json({ checked: results.length, results });
-    }
     if (method === "GET" && path === "/about") {
       const page = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>О проекте — Финансовый Навигатор</title><meta name="description" content="Финансовый Навигатор помогает сравнивать банковские карты, кредиты, займы и вклады."><link rel="canonical" href="https://finnavigator.d82874668.workers.dev/about"></head><body><main class="legal"><a href="/">← На главную</a><h1>О проекте</h1><p>Финансовый Навигатор — информационный сервис для сравнения финансовых продуктов. Здесь можно изучить предложения банков и финансовых организаций, сопоставить условия и перейти на официальный сайт поставщика услуги.</p><p>Информация на сайте носит справочный характер и не является индивидуальной финансовой рекомендацией. Перед оформлением продукта проверяйте актуальные условия, комиссии, требования и документы на сайте организации.</p><p>Некоторые ссылки могут быть партнёрскими. Это не влияет на стоимость продукта для пользователя.</p><a href="/">Вернуться к предложениям</a></main></body></html>';
       return html(page, { "Cache-Control": "public, max-age=300" });
