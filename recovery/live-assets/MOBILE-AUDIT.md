@@ -29,7 +29,7 @@ A first real browser screenshot was captured from the isolated preview at 390 ×
 3. Check navigation, search, card actions, calculators, comparison dock, modal sheets, cookie banner, and footer.
 4. Re-test all image paths separately; responsive CSS cannot repair missing static assets.
 
-Production remains on version 46. Do not deploy a replacement until the static asset manifest is restored and a complete candidate passes visual and functional checks.
+Historical status at the time of this original audit: production was on version 46. This was superseded on 29 November 2026 by production versions 51 and 52. Version 51 restored Worker-served CSS/JS and safe image fallbacks; version 52 added the mobile finishing changes recorded below.
 
 
 ## Isolated preview available
@@ -62,3 +62,29 @@ A forced image-error test was also captured at 390 × 844 on the isolated previe
 
 
 The 390 px mobile navigation was also opened in Chromium: the menu drops below the header, displays all eight links in a scrollable panel, and stays within the viewport width. A separate modal-sheet screenshot was attempted but rate-limited; modal behavior remains unverified.
+
+
+## Production mobile finishing — 29 November 2026
+
+Production is now on Worker version 52 (100% traffic).
+
+Changes in v52:
+- Replaced the delayed mobile-menu state check with a deterministic open/close controller.
+- Escape closes the mobile menu and returns keyboard focus to the menu button.
+- Added visible keyboard-focus outlines for the menu button and navigation links.
+- The cookie-consent panel now respects the bottom safe area on mobile devices and stays within the available dynamic viewport height.
+- Compact widths at or below 380 px receive tighter header spacing and vertically stacked consent actions.
+- Disabled smooth scrolling when the visitor requests reduced motion.
+
+Preserved resources:
+- `ADMIN_PASSWORD` secret binding
+- `OFFERS` KV namespace
+- `STATS` Durable Object namespace and SQLite export
+
+Post-deploy checks:
+- Latest production deployment points to v52 at 100%.
+- Homepage still renders 60 offers and 20 categories.
+- `/site.css?v=52` and `/site.js?v=52` return content.
+- `/admin` continues to serve the admin interface.
+
+Image status is unchanged: the 37 original offer-card image files remain unavailable and are represented by the existing safe fallback; no unrelated retained KV images were substituted. A full interactive browser run was not completed in this pass, so the previously documented Chromium viewport checks remain the visual baseline rather than a fresh end-to-end confirmation of every device width.
