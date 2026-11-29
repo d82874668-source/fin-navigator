@@ -16,9 +16,9 @@ Files:
 
 ## Draft homepage improvements (not deployed)
 
-- Added a responsive loan-payment calculator to `template.html`.
-- Inputs: principal, annual interest rate, and term in months.
-- Calculates estimated annuity monthly payment, total repayment, and overpayment.
+- Added responsive loan-payment and deposit-income calculators to `template.html`.
+- Loan calculator inputs: principal, annual interest rate, and term in months; calculates estimated annuity payment, total repayment, and overpayment.
+- Deposit calculator inputs: principal, annual interest rate, and term; estimates maturity value and interest using monthly capitalization.
 - Includes a clear disclaimer that the calculation is illustrative and actual lender terms may differ.
 - Added a sticky-header-aware anchor route and compact mobile layout.
 - The calculator is part of the v45 recovery snapshot only. It has **not** been published to production and must not be copied into v36 until the exact production source and Static Assets manifest are recovered and tested.
