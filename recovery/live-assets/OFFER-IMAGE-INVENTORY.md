@@ -1,13 +1,13 @@
 # Offer image inventory — 29 November 2026
 
-Read-only inventory of the 60 active offer records in the `OFFERS` KV store. No offer records were modified.
+Inventory of the 60 active offer records in the OFFERS KV store. Ten T-Bank image references were updated to official image-proxy assets; all other offer fields were preserved.
 
 ## Summary
 
 - Active offers: 60
-- Offer records referencing local `/img/` assets: 38
-- Unique local asset paths: 37
-- Offer records with external image URLs: 13
+- Offer records referencing local `/img/` assets: 28
+- Unique local asset paths: 27
+- Offer records with external image URLs: 23
 - Offer records with no image: 8
 - Offer records using the retained `/img-u/` upload route: 1
 
@@ -36,18 +36,8 @@ Read-only inventory of the 60 active offer records in the `OFFERS` KV store. No 
 - `/img/ozon_07_pension.webp`
 - `/img/ozon_bank.webp`
 - `/img/renessans_debit.webp`
-- `/img/tbank_04_t_mobile.webp`
-- `/img/tbank_05_property_loan.webp`
-- `/img/tbank_06_auto_loan.webp`
-- `/img/tbank_07_refinancing.webp`
-- `/img/tbank_08_mortgage_insurance.webp`
-- `/img/tbank_11_pension.webp`
 - `/img/tbank_13_cash_loan.webp`
 - `/img/tbank_14_business_account.webp`
-- `/img/tbank_16_deposit.webp`
-- `/img/tbank_17_fuel_service.webp`
-- `/img/tbank_black.webp`
-- `/img/tbank_platinum.webp`
 - `/img/vtb_credit.webp`
 - `/img/vtb_magnit.webp`
 
@@ -67,6 +57,23 @@ Read-only inventory of the 60 active offer records in the `OFFERS` KV store. No 
 - **Накопительный счёт ВТБ** (ID 32): https://www.vtb.ru/media-files/vtb.ru/sitepages/personal/vklady-i-scheta/vtb-schet/glavnaya_hero_nakopitelny_desk_1x.webp
 - **Самозанятость с Альфа-Банком** (ID 21): https://alfabank.servicecdn.ru/site-presets/19/16/2431/D_PromoCard_BG_1_12122025.png
 
+
+
+### Newly restored from official T-Bank image assets
+
+These ten offers now reference image URLs on T-Bank's official image proxy. The source images were linked from the corresponding official product pages; the homepage extraction confirms the URLs are present in the production offer cards.
+
+- **Дебетовая карта Black** (ID 1): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzLzYyMmVlOTRhLWYzYTgtNDIxZi1hNGQyLWYyZTZiYWJlZjllOS5wbmc%3D
+- **Кредитная карта «Платинум»** (ID 5): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzL2QwMWMwNjJjLTkxMWYtNDhlNC1iNTkxLWQ3OGMxYzllYzMwOC5wbmc%3D
+- **10% кэшбэк за первую заправку** (ID 7): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzL2I1NWZmY2U5LWIzMjMtNDhhZC1iNDA0LWY3ZjFlZGQ4NzY3ZC5wbmc%3D
+- **Пенсия на карту Т-Банка** (ID 8): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzLzA5Yjk3YTM0LWJjYzktNDc3MS1iNGFkLTI4ZWZiZmUyZDQzZS5wbmc%3D
+- **Кредит под залог недвижимости** (ID 10): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzLzUxMzc1NTg2LTFlMzktNGI1YS05ODZhLTdkZjliYTNjYWFkMy5wbmc%3D
+- **Кредит под залог автомобиля** (ID 11): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzLzQyNjVmYWJjLTMwNDEtNDBlNy1hOWYyLTc3MjUwMjFmMDBjNy5wbmc%3D
+- **Рефинансирование кредитов** (ID 12): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzL2JlZGNmM2JlLTRkMmEtNGNhMy04YzczLTE5NTQ4OTIwZjczNC5wbmc%3D
+- **Вклад в Т-Банке** (ID 6): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzLzg1YmUzNjNmLTdiYzctNDU0Ni1hZjc1LWIzODlhMGRkNTI5MS5wbmc%3D
+- **SIM-карта Т-Мобайл** (ID 3): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzL2ZiN2Y0MjY4LWRmZGYtNDllMC05NjQwLTBjNzIxMjhhODFlYS5wbmc%3D
+- **Страхование ипотеки** (ID 13): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzL2YwNTE4MmNkLWViN2YtNGJkYS1iZWRkLTE3YmE5YjJjNTkxMC5wbmc%3D
+
 ## Offers with no image
 
 - Карта WB Банка — бонус 500 ВБ (ID 41)
@@ -84,15 +91,16 @@ Read-only inventory of the 60 active offer records in the `OFFERS` KV store. No 
 
 ## Recovery notes
 
-- The local `/img/` asset paths were independently checked against the live site and returned 404.
-- The external image URLs above are present in KV, but this inventory does not assert that each origin currently serves the image successfully.
+- The 27 remaining local `/img/` paths were independently checked against the live site and returned 404 at the initial audit.
+- Ten T-Bank offer records now use official image-proxy URLs; the production homepage extraction lists all ten URLs in its image links. A fresh visual browser pass is still needed to confirm image rendering on end-user devices.
+- The 13 pre-existing external image URLs and the 10 newly restored T-Bank URLs are present in offer data; edge availability results below apply only to the original 13.
 - The four user-uploaded WebP byte arrays remain in KV; one active offer points to one of them through `/img-u/`.
 - Do not deploy a replacement Worker until static assets and bindings have been reconstructed and tested.
 
 
-## Edge availability check — 29 November 2026
+## Initial edge availability check — 29 November 2026
 
-The 13 external image URLs were checked from a temporary Cloudflare Worker using ranged GET requests. Four origins returned image content successfully; nine did not return a usable image from the Cloudflare edge at the time of the check.
+The 13 external image URLs that pre-dated the restoration were checked from a temporary Cloudflare Worker using ranged GET requests. Four origins returned image content successfully; nine did not return a usable image from the Cloudflare edge at the time of the check.
 
 ### Confirmed usable
 
@@ -110,11 +118,11 @@ The 13 external image URLs were checked from a temporary Cloudflare Worker using
 - Offer 57 — УБРиР: HTTP 530
 - Offer 32 — Накопительный счёт ВТБ: HTTP 526
 
-These checks describe the origin response seen by Cloudflare's edge, not necessarily every visitor's browser. The 4 working image URLs were already present in offer data; no offer records were changed.
+These checks describe the origin response seen by Cloudflare's edge, not necessarily every visitor's browser. The four working image URLs were already present in offer data at the time of that initial check. The ten T-Bank image-proxy URLs were added later and have not been included in this edge test.
 
 
 ## Additional official-source image recovery attempts
 
 The official OTP Bank and Renaissance Bank card pages were also inspected for alternative image paths. Twenty-five image URLs found on those pages returned HTTP 403 when requested from the Cloudflare edge. Additional retry attempts using browser-like User-Agent and Referer headers did not restore access: T-Bank and VTB sources continued returning HTTP 526, UBRiR returned HTTP 530, and OTP/Renaissance endpoints returned 403 or redirect loops.
 
-No offer records were changed. The alternative images were not substituted because their availability and exact match to the offer artwork could not be verified from the Worker edge.
+At the time of those attempts, no offer records were changed. The alternative images were not substituted because their availability and exact match to the offer artwork could not be verified from the Worker edge. Ten T-Bank product-page assets were subsequently added as documented above.
