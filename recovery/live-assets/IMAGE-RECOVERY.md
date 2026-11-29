@@ -87,3 +87,8 @@ The preview Worker contains a read-only `/img-u/<uuid>` handler that serves thes
 ## Preview presentation fallback
 
 The isolated preview now detects failed offer-image requests and replaces the broken image element with the existing CSS finance-card illustration. The image element is hidden explicitly so its alt text does not overlap the fallback. This keeps cards visually intact while original files are unavailable; it is not a substitute for restoring the 37 original assets and has not been applied to production.
+
+
+## Production restoration update — MFO logos — 29 November 2026
+
+Four official MFO logo references were restored in the active OFFERS KV records: Простой вопрос (ID 48), Бережный (ID 51), MoneyDay (ID 52), and MegaZaim (ID 54). Only each offer's `image` field was changed. A pre-update snapshot of all 60 offers is stored at `offers_backup_before_mfo_logo_restore_20261129`. Production homepage extraction after the write confirmed the four image URLs are present and the catalogue remains at 60 offers / 20 categories. The logo assets were sourced from the corresponding official websites. Browser-level visual rendering has not yet been verified. Granat Finance (ID 50) and Сравни (ID 53) remain on their existing local fallback references pending an exact official logo asset.
