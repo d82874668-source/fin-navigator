@@ -1,6 +1,6 @@
-# Recovery audit: live image references
+# Recovery audit: live image references — initial check 2026-11-29
 
-Checked against the production site on 2026-11-29. All 37 unique `/img/*.webp` paths referenced by the active offers returned HTTP 404. The offer records are still in the `OFFERS` KV namespace; the missing files are static assets, not missing offer data.
+At the initial production audit on 2026-11-29, all 37 unique `/img/*.webp` paths referenced by active offers returned HTTP 404. The offer records remained intact in the OFFERS KV namespace; the missing files were static assets, not missing offer data. The historical list below records the original affected paths.
 
 | Offer ID | Offer | Missing path |
 |---:|---|---|
@@ -43,7 +43,30 @@ Checked against the production site on 2026-11-29. All 37 unique `/img/*.webp` p
 | 3 | SIM-карта Т-Мобайл | `/img/tbank_04_t_mobile.webp` |
 | 13 | Страхование ипотеки | `/img/tbank_08_mortgage_insurance.webp` |
 
-The 37 paths should be restored from original image files or replaced with verified official image URLs. Do not deploy an empty asset manifest over production.
+At the time of the initial audit, the recommended recovery was to restore original image files or replace each path with a matching official image URL. Do not deploy an empty asset manifest over production.
+
+
+
+## Production restoration update — 29 November 2026
+
+Ten offer image references were replaced in the production OFFERS KV data with image assets linked from the matching official T-Bank product pages. The offer titles, descriptions, partner URLs, categories and activation flags were not changed.
+
+| Offer ID | Offer | Official source page |
+|---:|---|---|
+| 1 | Дебетовая карта Black | https://www.tbank.ru/cards/debit-cards/tinkoff-black/ |
+| 5 | Кредитная карта «Платинум» | https://www.tbank.ru/cards/credit-cards/tinkoff-platinum/ |
+| 7 | 10% кэшбэк за первую заправку | https://www.tbank.ru/gorod/fuel/ |
+| 8 | Пенсия на карту Т-Банка | https://www.tbank.ru/cards/debit-cards/tinkoff-black/pension/ |
+| 10 | Кредит под залог недвижимости | https://www.tbank.ru/loans/cash-loan/realty/ |
+| 11 | Кредит под залог автомобиля | https://www.tbank.ru/loans/cash-loan/auto/ |
+| 12 | Рефинансирование кредитов | https://www.tbank.ru/loans/refinance/ |
+| 6 | Вклад в Т-Банке | https://www.tbank.ru/savings/deposit/ |
+| 3 | SIM-карта Т-Мобайл | https://www.tbank.ru/mobile-operator/sim/ |
+| 13 | Страхование ипотеки | https://www.tbank.ru/insurance/mortgage/ |
+
+The image URLs use T-Bank's official image proxy (imgproxy.cdn-tinkoff.ru). A fresh production homepage extraction lists all ten new URLs as offer image links, and the page still reports 60 offers and 20 categories. A new backup of the original offer data was saved in KV as offers_backup_before_official_image_restore_20261129.
+
+Remaining recovery scope: 27 unique local /img/*.webp paths (28 offer records) still need original or verified matching artwork. The T-Bank references are now sourced, but a fresh interactive visual browser pass is still required to confirm that every remote image renders for end users.
 
 ## Additional retained uploads found in KV
 
