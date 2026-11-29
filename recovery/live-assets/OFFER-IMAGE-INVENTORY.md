@@ -5,9 +5,9 @@ Inventory of the 60 active offer records in the OFFERS KV store. Ten T-Bank imag
 ## Summary
 
 - Active offers: 60
-- Offer records referencing local `/img/` assets: 24
-- Unique local asset paths: 23
-- Offer records with external image URLs: 27
+- Offer records referencing local `/img/` assets: 21
+- Unique local asset paths: 20
+- Offer records with external image URLs: 30
 - Offer records with no image: 8
 - Offer records using the retained `/img-u/` upload route: 1
 
@@ -24,14 +24,11 @@ Inventory of the 60 active offer records in the OFFERS KV store. Ten T-Bank imag
 - `/img/alfa_10_premium_service.webp`
 - `/img/alfa_11_travel_card.webp`
 - `/img/alfa_12_payment_sticker.webp`
-- `/img/logo_granat.webp`
-- `/img/logo_sravni.webp`
 - `/img/ozon_02_credit_card.webp`
 - `/img/ozon_04_business_account.webp`
 - `/img/ozon_06_payroll_project.webp`
 - `/img/ozon_07_pension.webp`
 - `/img/ozon_bank.webp`
-- `/img/renessans_debit.webp`
 - `/img/tbank_13_cash_loan.webp`
 - `/img/tbank_14_business_account.webp`
 - `/img/vtb_credit.webp`
@@ -50,6 +47,9 @@ Inventory of the 60 active offer records in the OFFERS KV store. Ten T-Bank imag
 - **Кредитная карта «115 дней без %» — Ренессанс Банк** (ID 47): https://rencredit.ru/upload/iblock/ab5/2vg2k0wmewkqmba5w8ksh5z307i4abq4.webp
 - **Дебетовая карта «ОТП Карта» МИР — ОТП Банк** (ID 55): https://www.otpbank.ru/media/uploads/ab_test_4eaf7e2633.webp
 - **Дебетовая карта «Архангел Михаил» — УБРиР** (ID 57): https://static.cdn.ubrr.ru/media/private_clients/cards/archangel-michael/card.png
+- **Гранат займ — микрозайм** (ID 50): https://www.granatfinance.ru/local/templates/landing/favicon.png
+- **Займ на Сравни — микрозайм** (ID 53): https://s91588.cdn.ngenix.net/shared/static/images/design-system/sravni-logo-sign.png
+- **Дебетовая карта Ренессанс Банка** (ID 56): https://rencredit.ru/local/templates/.default/assets/images/logo.svg
 - **Накопительный счёт ВТБ** (ID 32): https://www.vtb.ru/media-files/vtb.ru/sitepages/personal/vklady-i-scheta/vtb-schet/glavnaya_hero_nakopitelny_desk_1x.webp
 - **Самозанятость с Альфа-Банком** (ID 21): https://alfabank.servicecdn.ru/site-presets/19/16/2431/D_PromoCard_BG_1_12122025.png
 
@@ -84,6 +84,17 @@ The production homepage extraction after the update still reports 60 offers and 
 
 **Still local:** Granat Finance (ID 50) and Sравни (ID 53) logos have not been replaced because a clearly identified logo asset was not retrieved for those pages.
 
+
+### Additional official logos restored — 29 November 2026
+
+Three more broken local image references were replaced with official brand marks:
+
+- **Гранат займ — микрозайм** (ID 50): https://www.granatfinance.ru/local/templates/landing/favicon.png — official site favicon.
+- **Займ на Сравни — микрозайм** (ID 53): https://s91588.cdn.ngenix.net/shared/static/images/design-system/sravni-logo-sign.png — official Sravni logo asset.
+- **Дебетовая карта Ренессанс Банка** (ID 56): https://rencredit.ru/local/templates/.default/assets/images/logo.svg — official bank logo, used as a brand fallback rather than claiming to be the card artwork.
+
+A fresh full-catalog backup was saved as `offers_backup_before_logo_batch_20261129`. Production homepage extraction after the update confirmed all three URLs are present and the catalogue remains at 60 offers / 20 categories. Browser-level visual rendering is not yet confirmed.
+
 ## Offers with no image
 
 - Карта WB Банка — бонус 500 ВБ (ID 41)
@@ -101,7 +112,7 @@ The production homepage extraction after the update still reports 60 offers and 
 
 ## Recovery notes
 
-- The 23 remaining local `/img/` paths were independently checked against the live site and returned 404 at the initial audit. Four MFO logo paths have since been replaced with official external brand-logo URLs.
+- The 20 remaining local `/img/` paths were independently checked against the live site and returned 404 at the initial audit. Seven logo paths in total have since been replaced with official external brand-logo URLs or a bank brand fallback.
 - Ten T-Bank offer records now use official image-proxy URLs; the production homepage extraction lists all ten URLs in its image links. A fresh visual browser pass is still needed to confirm image rendering on end-user devices.
 - The 13 pre-existing external image URLs and the 10 newly restored T-Bank URLs are present in offer data; edge availability results below apply only to the original 13.
 - The four user-uploaded WebP byte arrays remain in KV; one active offer points to one of them through `/img-u/`.
