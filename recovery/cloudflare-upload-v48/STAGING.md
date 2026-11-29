@@ -10,7 +10,7 @@ This is a separate Worker named `finnavigator-preview`, created only to validate
 - Restored `/site.css` and `/site.js` responses served directly by the Worker, so the preview does not depend on the missing static asset files.
 - `/about`, `/robots.txt`, and `/sitemap.xml` routes.
 - A valid theme-toggle script (the previous recovered JS contained HTML-escaped ampersands).
-- `/admin` intentionally returns 404.
+- `/admin` and all `/api/admin/*` routes intentionally return 404.
 - No `ADMIN_PASSWORD` secret and no Durable Object binding.
 - The preview has no static-assets binding; missing `/img/*.webp` paths remain unavailable.
 
@@ -19,7 +19,7 @@ This is a separate Worker named `finnavigator-preview`, created only to validate
 - `robots.txt` disallows all crawling.
 - HTML responses include `X-Robots-Tag: noindex, nofollow`.
 - The preview is publicly reachable by URL, but it is not the production domain and receives no production traffic.
-- The app code blocks admin mutations because no admin secret is bound; admin endpoints return unauthorized/unavailable responses.
+- The preview has no admin secret. All `/api/admin/*` routes are blocked before their handlers, so they cannot mutate the production OFFERS KV binding.
 
 ## Verified checks
 
