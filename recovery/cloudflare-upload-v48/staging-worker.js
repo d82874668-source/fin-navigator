@@ -809,8 +809,8 @@ if(path==="/api/admin/ai/apply"&&method==="POST"){let b={};try{b=await request.j
       ];
       const results = await Promise.all(urls.map(async (imageUrl) => {
         try {
-          const response = await globalThis.fetch(imageUrl, { method: "HEAD", redirect: "follow" });
-          return { url: imageUrl, status: response.status, type: response.headers.get("content-type"), length: response.headers.get("content-length") };
+          const response = await globalThis.fetch(imageUrl, { method: "GET", headers: { "Range": "bytes=0-0" }, redirect: "follow" });
+          const result = { url: imageUrl, status: response.status, type: response.headers.get("content-type"), length: response.headers.get("content-length"), range: response.headers.get("content-range") }; if (response.body) await response.body.cancel(); return result;
         } catch (error) {
           return { url: imageUrl, error: String(error).slice(0, 180) };
         }
