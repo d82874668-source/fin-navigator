@@ -12,6 +12,7 @@
     var thumb=img.closest('.thumb');
     if(!thumb||thumb.querySelector('.em'))return;
     img.hidden=true;
+    img.style.display='none';
     var view=document.createElement('span');
     view.className='em';
     view.setAttribute('aria-hidden','true');
