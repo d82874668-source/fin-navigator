@@ -37,3 +37,21 @@ Production remains on version 46. Do not deploy a replacement until the static a
 A separate no-admin preview Worker is available at https://finnavigator-preview.d82874668.workers.dev/ . It serves the recovered CSS and corrected theme JavaScript directly from the Worker, displays the 60 active offers, and includes the /about route. It has no static-assets binding, so the missing local image files still appear as unavailable. The preview is excluded from indexing.
 
 The Cloudflare Browser Rendering screenshot API was available for one 390 × 844 preview capture. Additional viewport captures were rate-limited, so 360 px, 430 px, tablet, foldable and desktop checks remain outstanding. The screenshot confirms the initial mobile fold is structurally sound, but the full responsive audit and interactive flows still need testing.
+
+
+## Browser viewport checks — 29 November 2026
+
+Cloudflare Browser Rendering was used for real Chromium screenshots of the isolated preview:
+
+| Viewport | Check | Result |
+|---|---|---|
+| 390 × 844 | Mobile top fold | Header controls fit on one row; hero, search and stats fit; calculator begins below the hero. |
+| 360 × 800 | Compact phone top fold | Header and hero fit; calculator title wraps cleanly; no horizontal overflow visible. |
+| 768 × 1024 | Tablet portrait top fold | Desktop-style header and two-column calculator render; hero and search fit the available width. |
+| 390 × 844 | Catalog section | Category tabs scroll horizontally; sort control fits; first offer card, disclosure and action buttons fit the viewport. |
+
+The cookie-consent panel intentionally overlays the bottom of the initial viewport until the visitor makes a choice. The catalog screenshot hid that panel only for inspection.
+
+A safe fallback was added to the preview's `/site.js`: if an offer image fails, the broken image is hidden and the existing CSS finance-card illustration is shown instead. It also checks for images that had already failed before the deferred script ran. This is a visual fallback only; it does not restore the original 37 image files or change offer records. The updated preview Worker was deployed separately from production.
+
+Additional 430 px, 820 px, 1024 px and desktop viewport checks, plus interactive calculator/modal/menu tests, remain outstanding. Browser Rendering rate limits interrupted repeated screenshot captures, so the table above records only viewports actually captured.
