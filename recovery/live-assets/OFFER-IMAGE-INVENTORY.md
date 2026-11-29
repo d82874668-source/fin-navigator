@@ -5,9 +5,9 @@ Inventory of the 60 active offer records in the OFFERS KV store. Ten T-Bank imag
 ## Summary
 
 - Active offers: 60
-- Offer records referencing local `/img/` assets: 28
-- Unique local asset paths: 27
-- Offer records with external image URLs: 23
+- Offer records referencing local `/img/` assets: 24
+- Unique local asset paths: 23
+- Offer records with external image URLs: 27
 - Offer records with no image: 8
 - Offer records using the retained `/img-u/` upload route: 1
 
@@ -24,11 +24,7 @@ Inventory of the 60 active offer records in the OFFERS KV store. Ten T-Bank imag
 - `/img/alfa_10_premium_service.webp`
 - `/img/alfa_11_travel_card.webp`
 - `/img/alfa_12_payment_sticker.webp`
-- `/img/logo_berezhny.webp`
 - `/img/logo_granat.webp`
-- `/img/logo_megazaim.webp`
-- `/img/logo_moneyday.webp`
-- `/img/logo_prostoy.webp`
 - `/img/logo_sravni.webp`
 - `/img/ozon_02_credit_card.webp`
 - `/img/ozon_04_business_account.webp`
@@ -74,6 +70,20 @@ These ten offers now reference image URLs on T-Bank's official image proxy. The 
 - **SIM-карта Т-Мобайл** (ID 3): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzL2ZiN2Y0MjY4LWRmZGYtNDllMC05NjQwLTBjNzIxMjhhODFlYS5wbmc%3D
 - **Страхование ипотеки** (ID 13): https://imgproxy.cdn-tinkoff.ru/zoom_05%3Acompressed95/aHR0cHM6Ly9jZG4udGJhbmsucnUvc3RhdGljL3BhZ2VzL2ZpbGVzL2YwNTE4MmNkLWViN2YtNGJkYS1iZWRkLTE3YmE5YjJjNTkxMC5wbmc%3D
 
+
+### Official MFO logos restored — 29 November 2026
+
+Four microloan offers now reference logo assets linked directly from the corresponding official brand websites. The offer titles, descriptions, destination links, categories and active flags were preserved; only the image field changed. A fresh backup of all 60 offer records was saved in KV as `offers_backup_before_mfo_logo_restore_20261129`.
+
+- **Простой вопрос** (ID 48): https://prostoyvopros.ru/_nuxt/pvLogo.C3wP5lDZ.svg
+- **Бережный** (ID 51): https://beregny.ru/_nuxt/logo.BLsMAm_l.svg
+- **MoneyDay** (ID 52): https://moneyday.su/img/logo/logo_2x.webp
+- **MegaZaim** (ID 54): https://megazaim.com/data/img/logo.svg
+
+The production homepage extraction after the update still reports 60 offers and 20 categories, and includes all four new official logo URLs. This confirms the URLs are present in the live page's image references; a visual browser pass is still needed to confirm rendering on end-user devices.
+
+**Still local:** Granat Finance (ID 50) and Sравни (ID 53) logos have not been replaced because a clearly identified logo asset was not retrieved for those pages.
+
 ## Offers with no image
 
 - Карта WB Банка — бонус 500 ВБ (ID 41)
@@ -91,7 +101,7 @@ These ten offers now reference image URLs on T-Bank's official image proxy. The 
 
 ## Recovery notes
 
-- The 27 remaining local `/img/` paths were independently checked against the live site and returned 404 at the initial audit.
+- The 23 remaining local `/img/` paths were independently checked against the live site and returned 404 at the initial audit. Four MFO logo paths have since been replaced with official external brand-logo URLs.
 - Ten T-Bank offer records now use official image-proxy URLs; the production homepage extraction lists all ten URLs in its image links. A fresh visual browser pass is still needed to confirm image rendering on end-user devices.
 - The 13 pre-existing external image URLs and the 10 newly restored T-Bank URLs are present in offer data; edge availability results below apply only to the original 13.
 - The four user-uploaded WebP byte arrays remain in KV; one active offer points to one of them through `/img-u/`.
