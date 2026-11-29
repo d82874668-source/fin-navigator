@@ -59,3 +59,8 @@ A separate read-only inspection of the four remaining `img:<uuid>` objects in th
 The preview Worker contains a read-only `/img-u/<uuid>` handler that serves these retained KV objects. A text extractor reports `empty_content` for these URLs because they are binary image responses; that result is not evidence that the bytes are missing. The preview's offer data and production KV have not been modified by this audit.
 
 **Important:** these four retained uploads do not resolve the 37 missing `/img/*.webp` paths. Do not map them onto unrelated offer cards or overwrite original offer records with guessed images.
+
+
+## Preview presentation fallback
+
+The isolated preview now detects failed offer-image requests and replaces the broken image element with the existing CSS finance-card illustration. The image element is hidden explicitly so its alt text does not overlap the fallback. This keeps cards visually intact while original files are unavailable; it is not a substitute for restoring the 37 original assets and has not been applied to production.
