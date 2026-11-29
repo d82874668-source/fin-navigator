@@ -21,7 +21,7 @@ select{border:1px solid var(--ln);background:var(--solid);border-radius:14px;pad
 .empty{text-align:center;padding:60px 0;color:var(--mu)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0}.steps div{background:var(--card);border:1px solid var(--cardb);border-radius:24px;padding:26px}.steps b{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;display:grid;place-items:center;font-size:19px;margin-bottom:14px}.steps h3{margin:0 0 6px}.steps p{margin:0;color:var(--mu)}
 .faq details{background:var(--card);border:1px solid var(--cardb);border-radius:18px;padding:18px 22px;margin-bottom:12px}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:10px 0 0;color:var(--mu)}
-#catalog,#how,#faq,#about,#calculator{scroll-margin-top:84px}
+#catalog,#how,#faq,#about,#calculator,#deposit-calculator{scroll-margin-top:84px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:56px 0 18px}.sec-h h2{margin:0;font-size:28px;letter-spacing:-.01em}.sec-h span{color:var(--mu);font-size:14px}
 .aboutbox{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.aboutbox>div{background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:28px;box-shadow:0 10px 30px var(--shadow)}.aboutbox h3{margin:0 0 10px;font-size:19px}.aboutbox p{margin:0 0 10px;color:var(--mu)}.aboutbox ul{margin:0;padding-left:18px;color:var(--mu)}.aboutbox li{margin-bottom:6px}.aboutbox a{color:var(--ac);font-weight:600;text-decoration:none}
 .modal{position:fixed;inset:0;background:rgba(15,18,40,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:70}.modal.open{display:flex}
@@ -299,6 +299,29 @@ window.addEventListener("load",()=>requestAnimationFrame(resetInitialScroll),{on
   </div>
  </div>
 </section>
+
+<section id="deposit-calculator">
+ <div class="sec-h"><h2>Рассчитайте доход по вкладу</h2><span>С ежемесячной капитализацией</span></div>
+ <div class="calc">
+  <div class="calc-panel">
+   <div class="calc-fields">
+    <div class="calc-field"><label for="dep-amount">Сумма вклада, ₽</label><input id="dep-amount" type="number" inputmode="numeric" min="1000" max="100000000" step="1000" value="500000"></div>
+    <div class="calc-field"><label for="dep-rate">Ставка в год, %</label><input id="dep-rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="14"></div>
+    <div class="calc-field"><label for="dep-term">Срок, месяцев</label><input id="dep-term" type="number" inputmode="numeric" min="1" max="60" step="1" value="12"></div>
+   </div>
+   <p class="calc-hint">Расчёт предполагает, что проценты ежемесячно прибавляются к сумме вклада, а деньги не снимаются и не пополняются.</p>
+  </div>
+  <div class="calc-result" aria-live="polite">
+   <span class="eyebrow">Сумма в конце срока</span>
+   <output id="dep-final">—</output>
+   <div class="calc-breakdown">
+    <div><span>Начальная сумма</span><b id="dep-principal">—</b></div>
+    <div><span>Доход по вкладу</span><b id="dep-income">—</b></div>
+   </div>
+   <small>Оценка до возможного налога. Фактический доход зависит от условий банка, порядка начисления процентов и ограничений по вкладу.</small>
+  </div>
+ </div>
+</section>
 <section id="catalog"><div class="bar"><div class="tabs">/*TABS*/</div><select id="sort" aria-label="Сортировка"><option value="def">Рекомендуемые</option><option value="az">По названию А–Я</option></select></div><div class="meta"><span id="count"></span><span>Нажмите «♡», чтобы сохранить в избранное</span></div><div class="grid" id="grid">/*CARDS*/</div><div class="empty" id="empty" hidden><h3>Ничего не найдено</h3><p>Попробуйте изменить запрос или выбрать другую категорию.</p></div></section>
 <section id="how"><div class="sec-h"><h2>Как это работает</h2><span>Три простых шага</span></div><div class="steps"><div><b>1</b><h3>Выберите предложение</h3><p>Используйте категории и поиск. В карточке кратко описаны условия.</p></div><div><b>2</b><h3>Изучите условия</h3><p>Нажмите «Подробнее» и прочитайте описание. Актуальные условия всегда смотрите у партнёра.</p></div><div><b>3</b><h3>Оформите у партнёра</h3><p>Кнопка ведёт на официальную страницу банка или компании, где вы подаёте заявку.</p></div></div></section>
 <section id="faq" class="faq"><div class="sec-h"><h2>Частые вопросы</h2></div><details><summary>Вы банк? Можно ли оформить услугу у вас?</summary><p>Нет. Финансовый Навигатор — информационный сервис. Мы не выдаём кредиты и не принимаем заявки: кнопки ведут на сайты банков и компаний-партнёров.</p></details><details><summary>Сколько стоит пользование сайтом?</summary><p>Подбор бесплатный. Ссылки в каталоге партнёрские: если вы оформите услугу, мы можем получить вознаграждение от партнёра. Для вас стоимость услуги не меняется.</p></details><details><summary>Гарантируют ли одобрение?</summary><p>Нет. Решение о выдаче карты, кредита или займа принимает банк или МФО. Условия могут отличаться от описанных, поэтому проверяйте их на странице партнёра.</p></details><details><summary>На что обратить внимание при оформлении займа?</summary><p>Оцените свои финансовые возможности и риски, изучите полную стоимость займа, срок и условия возврата. Берите деньги только в том случае, если уверены, что сможете вернуть их в срок.</p></details></section><section id="about"><div class="sec-h"><h2>О проекте</h2></div><div class="aboutbox"><div><h3>Финансовый Навигатор — справочный сервис</h3><p>Мы собираем в одном каталоге предложения банков и МФО: карты, кредиты, займы, вклады и счета. Выбирайте подходящее и переходите к оформлению на сайте партнёра.</p><p>Сервис не является банком или микрофинансовой организацией, не выдаёт кредиты и не принимает заявки.</p><p><a href="/about" style="color:var(--ac);font-weight:600;text-decoration:none">Читать полностью →</a></p></div><div><h3>Важно знать</h3><ul><li>Решение о выдаче принимает банк или МФО.</li><li>Ссылки в каталоге партнёрские — для вас цена услуги не меняется.</li><li>Актуальные условия смотрите на странице партнёра.</li></ul></div></div></section>
@@ -341,7 +364,7 @@ function closeNav(){const n=$('#navlinks');n.classList.remove('open');$('#burger
 function route(raw,smooth=true){const h=decodeURIComponent((raw||'').replace(/^#/,''));
  if(h===''||h==='top'){return false}
  if(Object.prototype.hasOwnProperty.call(HM,h)){const k=HM[h];if(tabOk(k)){g=k;fav=false;apply()}goTo($('#catalog'),smooth);return true}
- const el=document.getElementById(h);if(el&&['how','faq','about','catalog','calculator'].includes(h)){goTo(el,smooth);return true}
+ const el=document.getElementById(h);if(el&&['how','faq','about','catalog','calculator','deposit-calculator'].includes(h)){goTo(el,smooth);return true}
  return false}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();closeM();return}if(e.key!=='Tab'||!$('#modal').classList.contains('open'))return;const f=$('.sheet button:not([disabled]),.sheet a[href],.sheet [tabindex]:not([tabindex="-1"])').filter(x=>x.offsetParent!==null);if(!f.length){e.preventDefault();return}const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
 document.addEventListener('click',e=>{const t=e.target;if(!(t instanceof Element))return;trackGo(t);
@@ -362,6 +385,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 $('#q').addEventListener('input',e=>{q=norm(e.target.value.trim());$('#qclear').hidden=!e.target.value;apply()});$('#qclear').addEventListener('click',()=>{$('#q').value='';q='';$('#qclear').hidden=true;apply();$('#q').focus()});$('#sort').addEventListener('change',e=>{sort=e.target.value;apply()});
 $('#favbtn').addEventListener('click',()=>{fav=!fav;apply();closeNav();goTo($('#catalog'))});
+
+
+/* Deposit calculator */
+(()=>{const ids=['dep-amount','dep-rate','dep-term'];const els=ids.map(id=>document.getElementById(id));if(els.some(x=>!x))return;
+ const fmt=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(Math.round(n));
+ const recalc=()=>{const [p,r,n]=els.map(x=>Number(x.value));const valid=Number.isFinite(p)&&Number.isFinite(r)&&Number.isFinite(n)&&p>=1000&&p<=100000000&&r>=0&&r<=100&&n>=1&&n<=60;
+ const final=document.getElementById('dep-final'),principal=document.getElementById('dep-principal'),income=document.getElementById('dep-income');
+ if(!valid){final.textContent='Проверьте значения';principal.textContent='—';income.textContent='—';return}
+ const result=p*Math.pow(1+r/1200,n);final.textContent=fmt(result);principal.textContent=fmt(p);income.textContent=fmt(Math.max(0,result-p));
+ };
+ els.forEach(x=>x.addEventListener('input',recalc));recalc();
+})();
 
 /* Loan calculator */
 (()=>{const ids=['calc-amount','calc-rate','calc-term'];const els=ids.map(id=>document.getElementById(id));if(els.some(x=>!x))return;
