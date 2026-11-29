@@ -111,3 +111,10 @@ The 13 external image URLs were checked from a temporary Cloudflare Worker using
 - Offer 32 — Накопительный счёт ВТБ: HTTP 526
 
 These checks describe the origin response seen by Cloudflare's edge, not necessarily every visitor's browser. The 4 working image URLs were already present in offer data; no offer records were changed.
+
+
+## Additional official-source image recovery attempts
+
+The official OTP Bank and Renaissance Bank card pages were also inspected for alternative image paths. Twenty-five image URLs found on those pages returned HTTP 403 when requested from the Cloudflare edge. Additional retry attempts using browser-like User-Agent and Referer headers did not restore access: T-Bank and VTB sources continued returning HTTP 526, UBRiR returned HTTP 530, and OTP/Renaissance endpoints returned 403 or redirect loops.
+
+No offer records were changed. The alternative images were not substituted because their availability and exact match to the offer artwork could not be verified from the Worker edge.
