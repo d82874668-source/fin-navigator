@@ -705,7 +705,7 @@ function createHandler({ tpl: tpl2, adminHtml: adminHtml2, defaults }) {
     }
     if (method === "GET" && ["/privacy","/cookies","/terms","/data-request"].includes(path)) return html(legalPage(path), { "Cache-Control": "public, max-age=300" });
     if (path === "/" && (method === "GET" || method === "HEAD")) return html(renderIndex(tpl2, await load(env)), { "Cache-Control": "public, max-age=30" });
-    if (path === "/admin" || path === "/admin/") return html(adminHtml2, { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" });
+    if (path === "/admin" || path === "/admin/") return new Response("Not found", { status: 404 });
     if (path.startsWith("/img-u/") && method === "GET") {
       const key = path.slice(7);
       if (!/^[0-9a-f-]{36}$/.test(key)) return new Response("Not found", { status: 404 });
