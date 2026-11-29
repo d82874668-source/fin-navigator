@@ -44,3 +44,18 @@ Checked against the production site on 2026-11-29. All 37 unique `/img/*.webp` p
 | 13 | Страхование ипотеки | `/img/tbank_08_mortgage_insurance.webp` |
 
 The 37 paths should be restored from original image files or replaced with verified official image URLs. Do not deploy an empty asset manifest over production.
+
+## Additional retained uploads found in KV
+
+A separate read-only inspection of the four remaining `img:<uuid>` objects in the production `OFFERS` KV namespace confirmed that these binary files are intact. They are not any of the 37 missing offer-card assets listed above:
+
+| KV image key | Visual contents | Current known use |
+|---|---|---|
+| `img:5f686ce3-b972-4307-b4ea-b42a730555e9` | 640×360 project banner: «Финансовый Навигатор» | Retained upload; not referenced by the active offer list |
+| `img:61a03776-3cb6-4bdf-9269-dc94ca87e78a` | 640×640 FN monogram/logo | Retained upload; not referenced by the active offer list |
+| `img:83da06b2-1b6f-41fc-800e-a56dc0f1a663` | 640×360 character sticker sheet | Retained upload; not referenced by the active offer list |
+| `img:bacfd5f6-0244-4f5f-8022-924a71cc3a68` | 640×640 Yandex Eda logo artwork | Referenced by active offer ID 42, «Курьер в Яндекс Еда / Яндекс Лавка [РФ/РБ]» |
+
+The preview Worker contains a read-only `/img-u/<uuid>` handler that serves these retained KV objects. A text extractor reports `empty_content` for these URLs because they are binary image responses; that result is not evidence that the bytes are missing. The preview's offer data and production KV have not been modified by this audit.
+
+**Important:** these four retained uploads do not resolve the 37 missing `/img/*.webp` paths. Do not map them onto unrelated offer cards or overwrite original offer records with guessed images.
