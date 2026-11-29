@@ -59,3 +59,6 @@ Additional 430 px, 820 px, 1024 px and desktop viewport checks, plus interactive
 
 
 A forced image-error test was also captured at 390 × 844 on the isolated preview. The missing image element and its alt text are hidden; the existing CSS finance-card illustration appears cleanly in the same image area. This verifies the visual fallback path, not recovery of the original image files.
+
+
+The 390 px mobile navigation was also opened in Chromium: the menu drops below the header, displays all eight links in a scrollable panel, and stays within the viewport width. A separate modal-sheet screenshot was attempted but rate-limited; modal behavior remains unverified.
