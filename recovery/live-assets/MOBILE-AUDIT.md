@@ -30,3 +30,10 @@ A real browser/device viewport audit was attempted but the external browser-auto
 4. Re-test all image paths separately; responsive CSS cannot repair missing static assets.
 
 Production remains on version 46. Do not deploy a replacement until the static asset manifest is restored and a complete candidate passes visual and functional checks.
+
+
+## Isolated preview available
+
+A separate no-admin preview Worker is available at https://finnavigator-preview.d82874668.workers.dev/ . It serves the recovered CSS and corrected theme JavaScript directly from the Worker, displays the 60 active offers, and includes the /about route. It has no static-assets binding, so the missing local image files still appear as unavailable. The preview is excluded from indexing.
+
+The connected browser automation services were out of credits during this session, so no real 390 px / 360 px visual viewport run was completed. The responsive source audit remains valid, but visual behavior still needs a browser run.
