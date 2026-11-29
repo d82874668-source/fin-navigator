@@ -33,3 +33,16 @@ This is a separate Worker named `finnavigator-preview`, created only to validate
 ## Important
 
 This preview is not a replacement for production and should not be used as the permanent public site. It is a safe test copy for inspection. Production `finnavigator.d82874668.workers.dev` remains on version 46 at 100% traffic. Do not deploy the v47/v48 candidates until the static asset situation and the original image set have been resolved.
+
+
+## Latest preview update
+
+- Latest preview deployment ID: `9eaef512-4e1f-4c68-8b85-d186de676527` (100% of preview traffic).
+- `/site.js` now catches image-load errors, hides broken images, and inserts the existing CSS-based finance-card illustration. It also scans for images that failed before the deferred script ran.
+- This is only a presentation fallback. The original 37 local offer images remain missing and no offer records were edited.
+- The update was deployed only to `finnavigator-preview`; production was not changed.
+- The preview continues to have only the read-only `OFFERS` KV binding. `/admin` and `/api/admin/*` return 404; no admin password or statistics Durable Object is bound.
+
+## Browser checks
+
+Captured Chromium screenshots at 390 × 844, 360 × 800, and 768 × 1024, plus a 390 px catalog view. The header, hero, search, calculator start, tablet calculator columns, horizontal category tabs, and first offer card fit their viewports. Additional widths and interaction tests remain outstanding because the screenshot API rate-limited repeated captures.
