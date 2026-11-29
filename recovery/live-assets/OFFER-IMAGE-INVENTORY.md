@@ -88,3 +88,26 @@ Read-only inventory of the 60 active offer records in the `OFFERS` KV store. No 
 - The external image URLs above are present in KV, but this inventory does not assert that each origin currently serves the image successfully.
 - The four user-uploaded WebP byte arrays remain in KV; one active offer points to one of them through `/img-u/`.
 - Do not deploy a replacement Worker until static assets and bindings have been reconstructed and tested.
+
+
+## Edge availability check — 29 November 2026
+
+The 13 external image URLs were checked from a temporary Cloudflare Worker using ranged GET requests. Four origins returned image content successfully; nine did not return a usable image from the Cloudflare edge at the time of the check.
+
+### Confirmed usable
+
+- Offer 59 — Яндекс Пэй - Супер Сплит: HTTP 200, `image/png` (Pampadu image endpoint)
+- Offer 39 — Карта Пэй от Яндекс Пэй: HTTP 200, `image/svg+xml`
+- Offer 45 — Кредитная карта URBAN CARD — Кредит Европа Банк: HTTP 206, `image/webp`, byte-range response
+- Offer 21 — Самозанятость с Альфа-Банком: HTTP 206, `image/png`, byte-range response
+
+### Not usable from Cloudflare edge at check time
+
+- Offer 4 — Т-Банк: HTTP 526
+- Offers 33, 34, 36 and 38 — ВТБ: HTTP 526
+- Offer 47 — Ренессанс Банк: HTTP 403
+- Offer 55 — ОТП Банк: HTTP 403
+- Offer 57 — УБРиР: HTTP 530
+- Offer 32 — Накопительный счёт ВТБ: HTTP 526
+
+These checks describe the origin response seen by Cloudflare's edge, not necessarily every visitor's browser. The 4 working image URLs were already present in offer data; no offer records were changed.
