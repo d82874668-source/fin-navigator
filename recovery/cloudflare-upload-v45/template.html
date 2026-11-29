@@ -264,7 +264,43 @@ html[data-theme=dark] #catalog .em-card{background:linear-gradient(145deg,rgba(2
 @media(max-width:760px){.calc{grid-template-columns:1fr}.calc-panel,.calc-result{padding:19px;border-radius:20px}.calc-fields{gap:12px}}
 @media(max-width:380px){.calc-fields{grid-template-columns:1fr}.calc-result output{font-size:32px}}
 
-</style><script src="/site.js" defer></script></head><body>
+</style><script src="/site.js" defer></script>
+<style id="FINNAVIGATOR_COMPARE_V1">
+.compare-add{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;margin-top:9px;border:1px solid var(--ln);border-radius:12px;background:transparent;color:var(--tx2);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.18s}
+.compare-add:hover,.compare-add[aria-pressed="true"]{border-color:var(--ac);background:var(--b1);color:#fff}
+.compare-add:disabled{opacity:.45;cursor:not-allowed}
+.compare-dock{position:fixed;z-index:65;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--solid) 94%,transparent);border-top:1px solid var(--ln);box-shadow:0 -12px 36px rgba(20,25,50,.12);backdrop-filter:blur(14px)}
+.compare-dock[hidden]{display:none}
+.compare-dock-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.compare-dock-label{font-size:14px;color:var(--tx2)}.compare-dock-label b{color:var(--tx)}
+.compare-actions{display:flex;gap:8px;align-items:center}
+.compare-actions button{min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:var(--solid);color:var(--tx2);font:inherit;font-weight:700;cursor:pointer}
+.compare-actions .primary{background:linear-gradient(135deg,var(--b1),var(--b2));border-color:transparent;color:#fff}
+.compare-actions button:disabled{opacity:.4;cursor:not-allowed}
+.compare-hint{font-size:12px;color:var(--mu);margin-left:8px}
+.compare-modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(12,16,34,.66);backdrop-filter:blur(5px)}
+.compare-modal[hidden]{display:none}
+.compare-dialog{width:min(1100px,100%);max-height:min(88dvh,900px);overflow:auto;background:var(--solid);color:var(--tx);border:1px solid var(--ln);border-radius:24px;padding:24px;box-shadow:0 28px 80px #0005}
+.compare-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.compare-head h2{margin:0 0 5px;font-size:24px}.compare-head p{margin:0;color:var(--mu);font-size:13px}
+.compare-close{width:40px;height:40px;flex:none;border:1px solid var(--ln);border-radius:50%;background:var(--card);color:var(--tx);font-size:23px;cursor:pointer}
+.compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.compare-item{min-width:0;border:1px solid var(--ln);border-radius:18px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.compare-item .tag{align-self:flex-start}.compare-item h3{margin:0;font-size:17px;line-height:1.35}.compare-item p{white-space:pre-line;color:var(--tx2);font-size:13px;line-height:1.5;margin:0;flex:1}
+.compare-item .go{display:flex;align-items:center;justify-content:center;min-height:44px}
+.compare-remove{border:0;background:transparent;color:var(--mu);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;align-self:flex-start;padding:3px}
+.compare-footnote{margin:16px 0 0;color:var(--mu);font-size:12px;line-height:1.5}
+@media(max-width:760px){
+ .compare-dock{padding-left:12px;padding-right:12px}.compare-dock-inner{align-items:flex-start;flex-direction:column;gap:8px}
+ .compare-actions{width:100%}.compare-actions button{flex:1}
+ .compare-hint{display:none}
+ .compare-modal{padding:0;align-items:flex-end}
+ .compare-dialog{width:100%;max-height:92dvh;border-radius:22px 22px 0 0;padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+ .compare-head h2{font-size:21px}
+ .compare-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+ .compare-item{flex:0 0 min(82vw,330px);scroll-snap-align:start}
+}
+</style></head><body>
 <script>
 /* Always start the catalogue at the top; browsers otherwise restore a stale scroll position. */
 try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
@@ -333,6 +369,20 @@ window.addEventListener("load",()=>requestAnimationFrame(resetInitialScroll),{on
 <div class="tg"><h4>Мы в соцсетях</h4><ul><li><a href="https://t.me/MoneyChoiceBot" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#7c4dff" aria-hidden="true"><path d="M21.5 3.2 2.6 10.6c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.9 5.8c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L22.9 4.7c.3-1.2-.4-1.7-1.4-1.5ZM9 13.2l9.3-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.2-1.8-4.5Z"/></svg>Telegram-бот</a></li></ul></div></div>
 <div class="fbot"><span>© 2026 Финансовый Навигатор</span><span>Информация носит справочный характер</span></div></div></footer>
 <div class="cookie-banner" id="cookie-banner" hidden role="dialog" aria-label="Настройки конфиденциальности" aria-describedby="cookie-description"><div class="cookie-copy"><strong>Настройки конфиденциальности</strong><p id="cookie-description">Тема и избранное сохраняются в браузере. Необязательная статистика включается только с вашего согласия. <a href="/cookies">Подробнее</a>.</p></div><div class="cookie-actions"><button type="button" data-cookie-choice="necessary">Только необходимые</button><button type="button" class="primary" data-cookie-choice="all">Разрешить статистику</button></div></div>
+
+<div class="compare-dock" id="compare-dock" hidden aria-live="polite">
+ <div class="compare-dock-inner">
+  <div class="compare-dock-label">К сравнению добавлено: <b id="compare-count">0</b> из 3 <span class="compare-hint" id="compare-hint">Добавьте ещё одно предложение</span></div>
+  <div class="compare-actions"><button type="button" id="compare-clear">Очистить</button><button type="button" class="primary" id="compare-open" disabled>Сравнить</button></div>
+ </div>
+</div>
+<div class="compare-modal" id="compare-modal" hidden>
+ <div class="compare-dialog" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+  <div class="compare-head"><div><h2 id="compare-title">Сравнение предложений</h2><p>Сопоставьте описания и проверьте полные условия у поставщика</p></div><button type="button" class="compare-close" id="compare-close" aria-label="Закрыть">×</button></div>
+  <div class="compare-grid" id="compare-grid"></div>
+  <p class="compare-footnote">Сравнение основано на описаниях, размещённых в каталоге. Оно не заменяет проверку полной стоимости, тарифов, комиссий, ограничений и индивидуальных условий на официальном сайте поставщика.</p>
+ </div>
+</div>
 <div class="modal" id="modal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle"><button class="x" aria-label="Закрыть">×</button><div class="thumb" id="mthumb"></div><div class="in"><span class="tag" id="mtag"></span><h2 id="mtitle"></h2><div id="mbody"></div><a class="go" id="mgo" href="#" target="_blank" rel="sponsored nofollow noopener">Перейти</a><p class="note">Вы перейдёте на сайт партнёра. Сервис может получить вознаграждение, если вы оформите продукт; для вас это бесплатно. Условия уточняйте у поставщика.</p></div></div></div>
 <script>
 const O=/*DATA*/;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -348,7 +398,7 @@ function apply(){let n=0,list=$$('.card');
   const fb=c.querySelector('.fav'),isFav=F.has(c.dataset.id);fb.classList.toggle('on',isFav);fb.textContent=isFav?'♥':'♡';fb.setAttribute('aria-pressed',String(isFav));fb.setAttribute('aria-label',isFav?'Убрать из избранного':'Добавить в избранное')});
  list.sort((a,b)=>sort==='az'?O[a.dataset.id].t.localeCompare(O[b.dataset.id].t,'ru'):a.dataset.i-b.dataset.i);$('#grid').append(...list);
  $('#count').textContent='Найдено: '+n;$('#empty').hidden=n>0;$('#favn').textContent=F.size;$('#favbtn').classList.toggle('on',fav);
- $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.g===g));$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===g&&g!=='all'&&!fav))}
+ $$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.g===g));$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===g&&g!=='all'&&!fav));if(window.refreshCompareUI)window.refreshCompareUI()}
 function openM(id){returnFocus=document.activeElement;hit('more',id);curId=id;const o=O[id],card=document.querySelector('.card[data-id="'+id+'"]');
  $('#mthumb').innerHTML=card.querySelector('.thumb').innerHTML.replace(/ loading="lazy"/g,'');$('.sheet').scrollTop=0;$('#mthumb').setAttribute('style',card.querySelector('.thumb').getAttribute('style')||'');
  $('#mtag').textContent=o.cl;$('#mtitle').textContent=o.t;const b=$('#mbody');b.innerHTML='';
@@ -412,6 +462,49 @@ $('#favbtn').addEventListener('click',()=>{fav=!fav;apply();closeNav();goTo($('#
 
 const h0=location.hash.slice(1);const k0=HM[h0];if(O&&k0&&tabOk(k0))g=k0;apply();if(h0)setTimeout(()=>route(location.hash,false),60);
 try{if(!sessionStorage.getItem('fn_v')){sessionStorage.setItem('fn_v','1');hit('view',0)}}catch(e){hit('view',0)}
+</script>
+
+<script id="FINNAVIGATOR_COMPARE_V1">
+(()=>{
+ const KEY='fn_compare_v1',max=3,selected=new Set();
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');saved.slice(0,max).forEach(id=>{if(O&&O[id])selected.add(String(id))})}catch(e){}
+ const dock=document.getElementById('compare-dock'),count=document.getElementById('compare-count'),hint=document.getElementById('compare-hint'),open=document.getElementById('compare-open'),modal=document.getElementById('compare-modal'),grid=document.getElementById('compare-grid');
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...selected]))}catch(e){}};
+ const refresh=()=>{
+  document.querySelectorAll('.card').forEach(card=>{
+   const id=String(card.dataset.id);let b=card.querySelector('.compare-add');
+   if(!b){b=document.createElement('button');b.type='button';b.className='compare-add';b.dataset.compare=id;const act=card.querySelector('.act');if(act)act.insertAdjacentElement('afterend',b);else card.querySelector('.cb')?.append(b)}
+   const has=selected.has(id);b.textContent=has?'Добавлено к сравнению ✓':'Сравнить предложение';b.setAttribute('aria-pressed',String(has));b.disabled=!has&&selected.size>=max;
+  });
+  if(count)count.textContent=String(selected.size);
+  if(dock)dock.hidden=selected.size===0;
+  if(open)open.disabled=selected.size<2;
+  if(hint)hint.textContent=selected.size<2?'Добавьте ещё одно предложение':selected.size===max?'Максимум предложений':'Можно добавить ещё';
+ };
+ const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el};
+ const render=()=>{
+  if(!grid)return;grid.replaceChildren();
+  [...selected].forEach(id=>{
+   const o=O[id];if(!o)return;
+   const item=make('article','compare-item'),tag=make('span','tag',o.cl||'Предложение'),title=make('h3','',o.t||'Предложение'),desc=make('p','',(o.d||[]).join('\n\n')),link=make('a','go',((o.cta||'Перейти')+' →')),remove=make('button','compare-remove','Убрать из сравнения');
+   link.href=o.u||'#';link.target='_blank';link.rel='sponsored nofollow noopener';remove.type='button';remove.dataset.compareRemove=id;
+   item.append(tag,title,desc,link,remove);grid.append(item);
+  });
+ };
+ const show=()=>{if(selected.size<2)return;render();modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('compare-close')?.focus()};
+ const hide=()=>{modal.hidden=true;document.body.style.overflow='';document.getElementById('compare-open')?.focus()};
+ document.addEventListener('click',e=>{
+  const add=e.target.closest('[data-compare]'),remove=e.target.closest('[data-compare-remove]');
+  if(add){const id=String(add.dataset.compare);if(selected.has(id))selected.delete(id);else if(selected.size<max)selected.add(id);save();refresh();if(!selected.has(id)&&selected.size>=max)hint.textContent='Можно сравнить не более трёх предложений';return}
+  if(remove){selected.delete(String(remove.dataset.compareRemove));save();refresh();render();if(selected.size<2)hide();return}
+  if(e.target.closest('#compare-clear')){selected.clear();save();refresh();modal.hidden=true;document.body.style.overflow='';return}
+  if(e.target.closest('#compare-open')){show();return}
+  if(e.target.closest('#compare-close')||e.target===modal){hide()}
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)hide()});
+ window.refreshCompareUI=refresh;
+ refresh();
+})();
 </script>
 <script>
 (()=>{const b=document.getElementById('burger'),n=document.getElementById('navlinks');if(!b||!n)return;const set=o=>{b.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o);document.body.classList.toggle('nav-open',o)};set(b.getAttribute('aria-expanded')==='true');b.addEventListener('click',()=>{const before=b.getAttribute('aria-expanded');setTimeout(()=>{const after=b.getAttribute('aria-expanded');set(after!==before?after==='true':before!=='true')},0)});n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});document.addEventListener('click',e=>{if(!n.contains(e.target)&&!b.contains(e.target))set(false)})})();
