@@ -61,6 +61,60 @@ input,select,textarea,button{max-width:100%;min-width:0}
 /* PHONE-FIRST ADMIN UX */
 .mobile-save{display:none}
 @media(max-width:680px){.mobile-save{position:fixed;z-index:45;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--selb);border-radius:16px;background:var(--head);box-shadow:0 10px 30px #10152d30;backdrop-filter:blur(16px);transform:translateY(150%);opacity:0;pointer-events:none;transition:transform .2s ease,opacity .2s ease}.mobile-save.show{transform:translateY(0);opacity:1;pointer-events:auto}.mobile-save span{flex:1;min-width:0;font-size:12px;line-height:1.25;color:var(--tx2)}.mobile-save button{min-height:44px;padding:10px 17px;white-space:nowrap}.mobile-save button:disabled{opacity:.5}.mobile-back{position:sticky;top:8px;z-index:8;box-shadow:0 3px 12px #00000012}#v_offers.mobile-edit #form{scroll-margin-top:12px}#v_offers.mobile-edit #form .acts{padding-bottom:8px}#v_offers:not(.mobile-edit) aside.panel{scroll-margin-top:12px}body:has(.mobile-save.show){padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}}
+
+/* RESPONSIVE PASS 3 — foldable inner screens, tablet widths and landscape */
+@media (min-width:720px) and (max-width:900px){
+  .wrap{
+    grid-template-columns:minmax(220px,.78fr) minmax(0,1.22fr)!important;
+    gap:12px!important;
+    padding:12px!important;
+  }
+  .wrap>.panel{min-width:0;padding:13px}
+  .list{max-height:calc(100dvh - 300px);min-height:180px}
+  #form .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #form input,#form select,#form textarea{min-width:0}
+  header{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}
+  header>b{flex:0 0 auto}
+  header .tabs2{display:flex;flex:1 1 320px;min-width:0}
+  header .tools{display:flex;flex:1 1 100%;flex-wrap:wrap;align-items:center;gap:8px}
+  #status{flex:1 1 100%}
+}
+@media (min-width:681px) and (max-width:719px){
+  .wrap{grid-template-columns:minmax(0,1fr)!important}
+  .list{max-height:34dvh;min-height:130px}
+  header{display:flex!important;flex-wrap:wrap;gap:8px}
+  header .tabs2,header .tools{flex:1 1 100%;min-width:0}
+  header .tools{display:flex;flex-wrap:wrap}
+}
+@media (max-width:680px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  #app{width:100%;max-width:100%;min-width:0}
+  header,header>*{min-width:0}
+  header>b{overflow:hidden;text-overflow:ellipsis}
+  header .tabs2 button{overflow-wrap:anywhere}
+  .wrap,.swrap,.aiwrap{width:100%;max-width:100%;min-width:0}
+  .panel,#form,.aipanel,.aiproposal,.kpi{min-width:0}
+  #form input,#form select,#form textarea{width:100%;max-width:100%;min-width:0}
+  .mobile-save{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}
+  header .tabs2{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}
+  body:has(.mobile-save.show){padding-bottom:calc(158px + env(safe-area-inset-bottom))!important}
+}
+@media (max-width:380px){
+  .wrap{padding-left:8px!important;padding-right:8px!important}
+  .panel{padding:11px}
+  header .tabs2 button{font-size:11px;min-height:46px;padding:6px 2px}
+  #form .acts{grid-template-columns:minmax(0,1fr)}
+  .mobile-save{gap:7px;padding:8px}
+  .mobile-save span{font-size:11px}
+  .mobile-save button{padding:9px 12px}
+}
+@media (max-width:900px) and (max-height:500px) and (orientation:landscape){
+  .list{max-height:34dvh!important;min-height:90px}
+  header{position:relative}
+  .login{min-height:100svh;padding-top:16px}
+  .lbox{padding:18px}
+}
+
 </style></head><body>
 <section class="login" id="login"><button type="button" class="btn g s tbtn" data-theme-toggle title="Тёмная / светлая тема">🌓</button><form class="lbox" id="lform"><h1>Админ-панель</h1><p>Финансовый Навигатор</p><label for="pw" style="margin-top:0">Пароль</label><input type="password" id="pw" autocomplete="current-password" required autofocus><div class="err" id="lerr"></div><button class="btn" style="width:100%;margin-top:6px" type="submit">Войти</button></form></section>
 <div id="app" class="hide">
