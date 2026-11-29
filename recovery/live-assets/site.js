@@ -7,20 +7,14 @@
     var meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.content=theme==='dark'?'#161a30':'#5b4bd6';
   }
-  document.addEventListener('click',function(e){
-    var button=e.target.closest&&e.target.closest('[data-themebtn]');
-    if(!button)return;
-    set(root.dataset.theme==='dark'?'light':'dark');
-  });
-  document.addEventListener('error',function(e){
-    var img=e.target;
+  function fallback(img){
     if(!img||img.tagName!=='IMG'||!img.closest)return;
     var thumb=img.closest('.thumb');
     if(!thumb||thumb.querySelector('.em'))return;
     img.hidden=true;
-    var fallback=document.createElement('span');
-    fallback.className='em';
-    fallback.setAttribute('aria-hidden','true');
+    var view=document.createElement('span');
+    view.className='em';
+    view.setAttribute('aria-hidden','true');
     var orbit=document.createElement('span');
     orbit.className='em-orbit';
     var card=document.createElement('span');
@@ -30,9 +24,18 @@
     rub.textContent='₽';
     var detail=document.createElement('small');
     card.append(chip,rub,detail);
-    fallback.append(orbit,card);
-    thumb.appendChild(fallback);
-  },true);
+    view.append(orbit,card);
+    thumb.appendChild(view);
+  }
+  document.addEventListener('click',function(e){
+    var button=e.target.closest&&e.target.closest('[data-themebtn]');
+    if(!button)return;
+    set(root.dataset.theme==='dark'?'light':'dark');
+  });
+  document.addEventListener('error',function(e){fallback(e.target)},true);
+  document.querySelectorAll('.thumb img').forEach(function(img){
+    if(img.complete&&img.naturalWidth===0)fallback(img);
+  });
   var meta=document.querySelector('meta[name="theme-color"]');
   if(meta&&root.dataset.theme==='dark')meta.content='#161a30';
 })();
