@@ -791,18 +791,6 @@ if(path==="/api/admin/ai/apply"&&method==="POST"){let b={};try{b=await request.j
 
     if (method === "GET" && path === "/site.css") return new Response(FIN_SITE_CSS, { headers: { "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
     if (method === "GET" && path === "/site.js") return new Response(FIN_SITE_JS, { headers: { "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
-    if (method === "GET" && path === "/__check-images") {
-      const urls = ["https://cdn.tbank.ru/static/pages/files/786a6ab4-35da-42dc-b46e-38b22c52b5b8.png","https://www.vtb.ru/media-files/vtb.ru/sitepages/personal/karty/debetovye/karty_w_debet_wb_1x.webp","https://static.cdn.ubrr.ru/media/private_clients/cards/archangel-michael/card.png","https://www.otpbank.ru/landing/nw-card/img/front-card.webp","https://rencredit.ru/upload/iblock/ab5/2vg2k0wmewkqmba5w8ksh5z307i4abq4.webp"];
-      const results = await Promise.all(urls.map(async (imageUrl) => {
-        try {
-          const response = await globalThis.fetch(imageUrl, { method: "GET", headers: { "Range": "bytes=0-0", "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0.0.0 Safari/537.36", "Referer": imageUrl.includes("otpbank.ru") ? "https://www.otpbank.ru/landing/nw-card/" : imageUrl.includes("rencredit.ru") ? "https://rencredit.ru/cards/credit/" : imageUrl.includes("tbank.ru") ? "https://www.tbank.ru/" : imageUrl.includes("vtb.ru") ? "https://www.vtb.ru/" : "https://www.ubrr.ru/arhangel-mihail" }, redirect: "follow" });
-          const result = { url: imageUrl, status: response.status, type: response.headers.get("content-type"), length: response.headers.get("content-length"), range: response.headers.get("content-range") };
-          if (response.body) await response.body.cancel();
-          return result;
-        } catch (error) { return { url: imageUrl, error: String(error).slice(0, 160) }; }
-      }));
-      return json({ checked: results.length, results });
-    }
     if (method === "GET" && path === "/about") {
       const page = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>О проекте — Финансовый Навигатор</title><meta name="description" content="Финансовый Навигатор помогает сравнивать банковские карты, кредиты, займы и вклады."><link rel="canonical" href="https://finnavigator.d82874668.workers.dev/about"></head><body><main class="legal"><a href="/">← На главную</a><h1>О проекте</h1><p>Финансовый Навигатор — информационный сервис для сравнения финансовых продуктов. Здесь можно изучить предложения банков и финансовых организаций, сопоставить условия и перейти на официальный сайт поставщика услуги.</p><p>Информация на сайте носит справочный характер и не является индивидуальной финансовой рекомендацией. Перед оформлением продукта проверяйте актуальные условия, комиссии, требования и документы на сайте организации.</p><p>Некоторые ссылки могут быть партнёрскими. Это не влияет на стоимость продукта для пользователя.</p><a href="/">Вернуться к предложениям</a></main></body></html>';
       return html(page, { "Cache-Control": "public, max-age=300" });
