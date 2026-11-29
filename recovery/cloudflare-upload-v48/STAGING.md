@@ -37,7 +37,7 @@ This preview is not a replacement for production and should not be used as the p
 
 ## Latest preview update
 
-- Latest preview deployment ID: `9eaef512-4e1f-4c68-8b85-d186de676527` (100% of preview traffic).
+- Latest preview deployment ID: `720389ed3e544c59a0f4d0957910e8d7` (100% of preview traffic).
 - `/site.js` now catches image-load errors, hides broken images, and inserts the existing CSS-based finance-card illustration. It also scans for images that failed before the deferred script ran.
 - This is only a presentation fallback. The original 37 local offer images remain missing and no offer records were edited.
 - The update was deployed only to `finnavigator-preview`; production was not changed.
