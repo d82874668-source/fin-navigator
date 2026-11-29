@@ -20,7 +20,7 @@ Scope: read-only inspection of the recovered v47 template and the live `/site.cs
 
 ## Verification status
 
-A real browser/device viewport audit was attempted but the external browser-automation run did not start, so this report is a source-level review only. It does not claim that every screen has been visually verified.
+A first real browser screenshot was captured from the isolated preview at 390 × 844 CSS pixels (mobile emulation, touch enabled). The top fold rendered without horizontal overflow: the header controls fit on one row, the hero heading and search field fit inside the card, and the credit calculator begins below the hero. The cookie-consent panel overlays the lower viewport as designed and obscures part of the calculator until a choice is made. This is a single-width, top-fold check only; it does not establish that every mobile screen or interaction has been verified.
 
 ## Recommended next implementation
 
@@ -36,4 +36,4 @@ Production remains on version 46. Do not deploy a replacement until the static a
 
 A separate no-admin preview Worker is available at https://finnavigator-preview.d82874668.workers.dev/ . It serves the recovered CSS and corrected theme JavaScript directly from the Worker, displays the 60 active offers, and includes the /about route. It has no static-assets binding, so the missing local image files still appear as unavailable. The preview is excluded from indexing.
 
-The connected browser automation services were out of credits during this session, so no real 390 px / 360 px visual viewport run was completed. The responsive source audit remains valid, but visual behavior still needs a browser run.
+The Cloudflare Browser Rendering screenshot API was available for one 390 × 844 preview capture. Additional viewport captures were rate-limited, so 360 px, 430 px, tablet, foldable and desktop checks remain outstanding. The screenshot confirms the initial mobile fold is structurally sound, but the full responsive audit and interactive flows still need testing.
