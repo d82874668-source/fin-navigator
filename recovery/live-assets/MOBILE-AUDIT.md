@@ -55,3 +55,6 @@ The cookie-consent panel intentionally overlays the bottom of the initial viewpo
 A safe fallback was added to the preview's `/site.js`: if an offer image fails, the broken image is hidden and the existing CSS finance-card illustration is shown instead. It also checks for images that had already failed before the deferred script ran. This is a visual fallback only; it does not restore the original 37 image files or change offer records. The updated preview Worker was deployed separately from production.
 
 Additional 430 px, 820 px, 1024 px and desktop viewport checks, plus interactive calculator/modal/menu tests, remain outstanding. Browser Rendering rate limits interrupted repeated screenshot captures, so the table above records only viewports actually captured.
+
+
+A forced image-error test was also captured at 390 × 844 on the isolated preview. The missing image element and its alt text are hidden; the existing CSS finance-card illustration appears cleanly in the same image area. This verifies the visual fallback path, not recovery of the original image files.
